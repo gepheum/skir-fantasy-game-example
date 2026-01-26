@@ -8,7 +8,7 @@ To use this repository in your project, add the following entry to your `skir.ym
 
 ```yaml
 dependencies:
-  ...
+  # ...
   "@gepheum/fantasy-game-skir-example": v1.0.0
 ```
 
