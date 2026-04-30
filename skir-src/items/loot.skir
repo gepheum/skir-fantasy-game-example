@@ -2,27 +2,27 @@
 
 /// Item quality affects appearance and vendor value multiplier
 enum ItemQuality(223355) {
-  POOR = 1;
-  COMMON = 2;
-  UNCOMMON = 3;
-  RARE = 4;
-  EPIC = 5;
-  LEGENDARY = 6;
-  MYTHIC = 7;
+  poor = 1;
+  common = 2;
+  uncommon = 3;
+  rare = 4;
+  epic = 5;
+  legendary = 6;
+  mythic = 7;
 }
 
 /// Types of consumable items
 enum ConsumableType(334466) {
   /// Restores health points
-  HEALTH_POTION = 1;
+  health_potion = 1;
   /// Restores mana points
-  MANA_POTION = 2;
+  mana_potion = 2;
   /// Grants temporary buff
-  BUFF_ELIXIR = 3;
+  buff_elixir = 3;
   /// Removes debuffs
-  CURE_POTION = 4;
+  cure_potion = 4;
   /// Grants experience boost
-  XP_SCROLL = 5;
+  xp_scroll = 5;
 }
 
 /// A consumable item that can be used by players
@@ -36,12 +36,12 @@ struct Consumable(445577) {
 
 /// Categories of crafting materials
 enum MaterialCategory(556688) {
-  ORE = 1;
-  HERB = 2;
-  LEATHER = 3;
-  CLOTH = 4;
-  ESSENCE = 5;
-  GEM = 6;
+  ore = 1;
+  herb = 2;
+  leather = 3;
+  cloth = 4;
+  essence = 5;
+  gem = 6;
 }
 
 /// Raw materials used in crafting
@@ -91,7 +91,7 @@ struct Item(778811) {
     } = 4;
 
     /// Junk item (only purpose is to sell to vendors)
-    JUNK = 5;
+    junk = 5;
   } = 7;
 
   /// Whether this item can be traded between players
@@ -156,14 +156,14 @@ const MINOR_HEALTH_POTION: Item = {
   item_id: 1001,
   name: "Minor Health Potion",
   description: "Restores 50 health points.",
-  quality: "COMMON",
+  quality: "common",
   base_value: 5,
   item_level: 1,
   weight: 0.1,
   item_type: {
     kind: "consumable",
     value: {
-      consumable_type: "HEALTH_POTION",
+      consumable_type: "health_potion",
       potency: 50.0,
       effect_description: null,
     },
@@ -177,7 +177,7 @@ const IRON_ORE: Item = {
   item_id: 2001,
   name: "Iron Ore",
   description: "A chunk of raw iron ore. Can be smelted into iron bars.",
-  quality: "COMMON",
+  quality: "common",
   base_value: 2,
   item_level: 1,
   weight: 0.5,
@@ -186,7 +186,7 @@ const IRON_ORE: Item = {
     value: {
       material_id: 1,
       name: "Iron Ore",
-      category: "ORE",
+      category: "ore",
       tier: 1,
       max_stack_size: 100,
     },

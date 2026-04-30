@@ -22,20 +22,20 @@ struct Attributes(891234) {
 
 /// Character class determines available abilities and stat bonuses
 enum CharacterClass(445231) {
-  WARRIOR = 1;
-  MAGE = 2;
-  ROGUE = 3;
-  CLERIC = 4;
+  warrior = 1;
+  mage = 2;
+  rogue = 3;
+  cleric = 4;
 }
 
 /// Elemental damage types for spells and enchantments
 enum Element(778899) {
-  FIRE = 1;
-  ICE = 2;
-  LIGHTNING = 3;
-  POISON = 4;
-  HOLY = 5;
-  SHADOW = 6;
+  fire = 1;
+  ice = 2;
+  lightning = 3;
+  poison = 4;
+  holy = 5;
+  shadow = 6;
 }
 
 /// A spell that can be cast by players or NPCs
@@ -57,14 +57,14 @@ struct Spell(334455) {
 
 /// Equipment slot where an item can be equipped
 enum EquipmentSlot(556677) {
-  HEAD = 1;
-  CHEST = 2;
-  LEGS = 3;
-  FEET = 4;
-  MAIN_HAND = 5;
-  OFF_HAND = 6;
-  RING = 7;
-  AMULET = 8;
+  head = 1;
+  chest = 2;
+  legs = 3;
+  feet = 4;
+  main_hand = 5;
+  off_hand = 6;
+  ring = 7;
+  amulet = 8;
 }
 
 /// A piece of equipment that can be worn by a character
@@ -86,11 +86,11 @@ struct Equipment(223344) {
 
   /// Item rarity affects drop rates and vendor prices
   rarity: enum {
-    COMMON = 1;
-    UNCOMMON = 2;
-    RARE = 3;
-    EPIC = 4;
-    LEGENDARY = 5;
+    common = 1;
+    uncommon = 2;
+    rare = 3;
+    epic = 4;
+    legendary = 5;
   } = 6;
 }
 
@@ -185,10 +185,10 @@ struct Quest(998877) {
 
   /// Quest completion status
   status: enum {
-    AVAILABLE = 1;
-    IN_PROGRESS = 2;
-    COMPLETED = 3;
-    FAILED = 4;
+    available = 1;
+    in_progress = 2;
+    completed = 3;
+    failed = 4;
   } = 5;
 
   /// Rewards granted upon completion
@@ -209,9 +209,9 @@ struct Guild(334422) {
   struct Member {
     character_id: hash64 = 0;
     rank: enum {
-      MEMBER = 1;
-      OFFICER = 2;
-      LEADER = 3;
+      member = 1;
+      officer = 2;
+      leader = 3;
     } = 1;
     joined_at: timestamp = 2;
   }
@@ -245,7 +245,7 @@ enum AIDecisionTree(778800) {
 /// Combat action performed by a character
 enum CombatAction(889900) {
   /// Basic melee attack
-  MELEE_ATTACK = 1;
+  melee_attack = 1;
   /// Cast a spell targeting one or more characters
   spell_cast: struct {
     spell_id: int32 = 0;
@@ -257,9 +257,9 @@ enum CombatAction(889900) {
     item_id: hash64;
   } = 3;
   /// Defend to reduce incoming damage
-  DEFEND = 4;
+  defend = 4;
   /// Attempt to flee from combat
-  FLEE = 5;
+  flee = 5;
 }
 
 // === RPC Methods ===
@@ -335,7 +335,7 @@ const DEFAULT_STARTING_ATTRIBUTES: Attributes = {
 const EXCALIBUR: Equipment = {
   item_id: 999999,
   name: "Excalibur, Blade of Kings",
-  slot: "MAIN_HAND",
+  slot: "main_hand",
   required_level: 50,
   stat_bonuses: {
     strength: 100,
@@ -344,10 +344,10 @@ const EXCALIBUR: Equipment = {
     vitality: 75,
   },
   elemental_resistance: {
-    element: "HOLY",
+    element: "holy",
     resistance_value: 0.8,
   },
-  rarity: "LEGENDARY",
+  rarity: "legendary",
 };
 
 /// Basic fireball spell available to all mages
@@ -356,7 +356,7 @@ const FIREBALL: Spell = {
   name: "Fireball",
   mana_cost: 30,
   base_damage: 150.0,
-  element: "FIRE",
+  element: "fire",
   cooldown_ms: 5000,
   aoe_radius: 10.0,
 };
@@ -375,7 +375,7 @@ const TUTORIAL_QUEST: Quest = {
       required_progress: 5,
     },
   ],
-  status: "AVAILABLE",
+  status: "available",
   rewards: {
     experience: 100,
     gold: 50,
